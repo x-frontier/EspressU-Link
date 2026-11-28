@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EspressU Link</title>
+  <meta name="description" content="Use a laptop or Chromebook as the TV or the gamepad for EspressU on your phone.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+
+<main id="screen-start" class="card">
+  <h1>EspressU<span class="accent">+</span> Link</h1>
+  <p class="lead">Use this laptop or Chromebook as the TV or the gamepad. Your phone runs the game.</p>
+  <p id="start-note" class="note" role="status"></p>
+
+  <fieldset class="modes">
+    <legend>What should this device be?</legend>
+    <label class="mode">
+      <input type="radio" name="mode" value="tv" checked>
+      <span><strong>The TV</strong><small>Shows the game. Your phone is the gamepad.</small></span>
+    </label>
+    <label class="mode">
+      <input type="radio" name="mode" value="pad">
+      <span><strong>The gamepad</strong><small>Keyboard or controller. Your phone is the TV.</small></span>
+    </label>
+    <label class="mode">
+      <input type="radio" name="mode" value="both">
+      <span><strong>TV and gamepad</strong><small>Shows the game and sends keyboard or controller input.</small></span>
+    </label>
+  </fieldset>
+
+  <label class="check">
+    <input type="checkbox" id="sameWifi">
+    <span>Same Wi-Fi only <small>(skips the public STUN server; leave off if your phone is on mobile data)</small></span>
+  </label>
+
+  <div class="row">
+    <button id="btn-create" class="primary">Create pairing code</button>
+    <button id="btn-demo" class="ghost" title="Pairs with a pretend phone inside this page, so you can check the page works">Try the demo (no phone)</button>
+  </div>
+
+  <p class="fine">Nothing is uploaded. After pairing, video and button presses go straight between this page and your phone.</p>
+</main>
+
+<main id="screen-pair" class="card" hidden>
+  <h2>Pair with your phone</h2>
+
+  <section>
+    <h3>1. Scan this on your phone</h3>
+    <p class="small">In EspressU+, open Link and scan the code, or paste the text below.</p>
+    <img id="offer-qr" class="qr" alt="Pairing QR code" hidden>
+    <textarea id="offer-code" readonly rows="4" spellcheck="false" aria-label="Pairing code"></textarea>
+    <button id="btn-copy" class="ghost">Copy code</button>
+  </section>
+
+  <section>
+    <h3>2. Enter the reply from your phone</h3>
+    <textarea id="answer-code" rows="4" spellcheck="false" placeholder="Paste the reply code here" aria-label="Reply code"></textarea>
+    <div class="row">
+      <button id="btn-paste" class="ghost">Paste</button>
+      <button id="btn-scan" class="ghost" hidden>Scan with camera</button>
+      <button id="btn-connect" class="primary">Connect</button>
+    </div>
+    <video id="scan-video" class="scan" playsinline muted hidden></video>
+  </section>
+
+  <p id="pair-status" class="note" role="status"></p>
+  <button id="btn-back" class="link">Start over</button>
+</main>
+
+<section id="screen-session" hidden>
+  <video id="tv" autoplay playsinline></video>
+  <button id="tap-play" class="primary center" hidden>Tap to play</button>
+
+  <div id="pad-view" class="padview" hidden>
+    <h2 id="pad-title">Gamepad ready</h2>
+    <p id="pad-status" class="small"></p>
+    <div class="sticks">
+      <div class="stick" aria-label="Left stick"><div id="ls-dot" class="dot"></div></div>
+      <div class="stick" aria-label="Right stick"><div id="rs-dot" class="dot"></div></div>
+    </div>
+    <p id="pad-pressed" class="pressed" aria-live="off">&nbsp;</p>
+  </div>
+
+  <div id="hud" class="hud">
+    <span id="hud-line">Connecting…</span>
+    <span id="hud-hint"></span>
+  </div>
+  <p id="demo-readout" class="demo" hidden></p>
+
+  <div class="toolbar">
+    <button id="btn-fullscreen" class="ghost">Fullscreen</button>
+    <button id="btn-keys" class="ghost">Keys</button>
+    <button id="btn-disconnect" class="ghost">Disconnect</button>
+  </div>
+</section>
+
+<dialog id="keymap-dialog">
+  <h2>Keyboard controls</h2>
+  <p class="small">Click a key, then press the new one. A controller works without any setup.</p>
+  <div id="keymap-list" class="keymap"></div>
+  <div class="row">
+    <button id="btn-keys-reset" class="ghost">Reset to defaults</button>
+    <button id="btn-keys-close" class="primary">Done</button>
+  </div>
+</dialog>
+
+<footer class="foot">
+  EspressU+ is not made by the developers of the original EspressU Emulator, and is not affiliated with Nintendo.
+</footer>
+
+</body>
+</html>
